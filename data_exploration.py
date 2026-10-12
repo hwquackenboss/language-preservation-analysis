@@ -112,8 +112,7 @@ df.rename(columns={
   'iso639P3code': 'iso', 
   'count': 'speaker_count'
 }, inplace=True)
-print(df.sort_values(by='speaker_count', ascending=False).head())
-print(len(df))
+
 df.to_csv('output/test.csv', index=False)
 
 print(df)
