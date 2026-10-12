@@ -1,5 +1,4 @@
 datasets/*
 output/*
 venv/
-plan.md
 testing.py
