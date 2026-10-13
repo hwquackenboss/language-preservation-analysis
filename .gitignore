@@ -2,3 +2,5 @@ datasets/*
 output/*
 venv/
 testing.py
+.env
+conf/*

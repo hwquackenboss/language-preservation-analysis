@@ -3,24 +3,30 @@
 In this project I'm going to be making a big database of world languages and all relevant tables that relate to them including dialects/families, countries, phonological features, etc. There is plenty of quantifiable data to choose from. I have not yet picked out my hypotheses but I plan to do that after I have the data in some kind of cleaned up form when I can determine what will be viable to test.
 
 ### General Steps
-[x] finish writing this plan
-[x] set up git properly
-[x] write a normalized postreSQL schema
-[ ] pick 7 or 8 questions/hypotheses to test
-[ ] get a clean ETL working in Pandas
-[ ] transfer ETL process to PySpark
-[ ] DAGify PySpark ETL with Airflow
-[ ] identify statistical tools needed to quantitatively test hypotheses
-[ ] build Dash app that illustrates hypothesis tests
-[ ] (stretch) live-deploy dash app
-[ ] (stretch) pull more country metrics for more in-depth analysis
-[ ] (stretch) add conlang data not included in Glottolog
+[x] finish writing this plan - day 1
+[x] set up git properly - day 1
+[x] pandas exploration - day 1
+[x] write a normalized postreSQL schema - day 2
+[x] pick 7 or 8 questions/hypotheses to test - day 2
+[x] get docker and docker compose set up - day 2
+[x] get airflow working with data_exploration - day 2
+[ ] get airflow hooked up to pyspark - day 3
+[ ] write a clean etl in PySpark - day 3
+[ ] DAGify PySpark ETL with Airflow - day 4
+[ ] identify statistical tools needed to quantitatively test hypotheses - day 5
+[ ] build Dash app that illustrates hypothesis tests - day 6
+[ ] create powerpoint, hook everything up and prepare for presentation - day 6-7
+[ ] (stretch) live-deploy dash app - day 7
+[ ] (stretch) pull more country metrics for more in-depth analysis - day 8
+[ ] overflow - day 9-10
 
 ### Data Sources (see README)
 1. Glottolog
 2. WALS
 4. PHOIBLE
 5. Steuber(HuggingFace)
+6. bnokoro
+7. dr5hn
 
 # Database
 ### Relational Tables
@@ -43,11 +49,13 @@ In this project I'm going to be making a big database of world languages and all
 
 
 # Questions/Hypotheses
+1. which countries have the highest ratio of endangered languages (mean of all language endangerment statuses and/or ratio of safe and non-safe languages for countries with more than X languages)
+2. which regions contain the highest concentration of total non-safe, vulnerable, endangered, severely endangered, critically endangered, and extinct languages (total count and percent of total)
+3. how strong is the correlation between number of speakers and endangerment status? (correlation matrix and scatter plot)
+4. do language isolates (possibly including microfamilies) have a higher rate of endangerment?
+5. does language density (languages per country, or concentration of latitudes) increase closer to the equator?
+6. does inventory size correlate with speaker population?
+7. can endangerment status be predicted from family, macroarea, or location?
+8. (I swear I had another, maybe it will come back to me)
 
 ### Pastebin
-aes-not_endangered,aes,not endangered,EGIDS: <=6a; UNESCO: safe; ElCat: safe,1
-aes-threatened,aes,threatened,EGIDS: 6b; UNESCO: vulnerable; ElCat: vulnerable,2
-aes-shifting,aes,shifting,EGIDS: 7; UNESCO: definitely endangered; ElCat: definitely endangered,3
-aes-moribund,aes,moribund,EGIDS: 8a; UNESCO: severely endangered; ElCat: severely endangered,4
-aes-nearly_extinct,aes,nearly extinct,EGIDS: 8b; UNESCO: critically endangered; ElCat: critically endangered,5
-aes-extinct,aes,extinct,EGIDS: >=9; UNESCO: extinct; ElCat: extinct,6

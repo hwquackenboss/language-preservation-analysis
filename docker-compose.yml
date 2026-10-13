@@ -1,0 +1,30 @@
+name: capstone-containers
+
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: capstone-spark
+    hostname: spark
+    ports:
+      - 8081:8080 # Spark Web UI
+    volumes:
+      - ./work-dir:/opt/spark/work-dir
+      - ./conf:/opt/spark/conf
+      - ./input:/opt/spark/files/in
+
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master -h spark
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: capstone-airflow:latest
+    container_name: capstone-airflow
+    hostname: af
+    command: airflow standalone
+    ports:
+      - 8080:8080 # Airflow Web UI
+    volumes:
+      - ./dags:/opt/airflow/dags

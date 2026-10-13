@@ -1,0 +1,8 @@
+status_id, status_name
+0, unknown
+1, safe
+2, vulnerable
+3, endangered
+4, severely endangered
+5, moribund
+6, extinct
