@@ -10,14 +10,16 @@ In this project I'm going to be making a big database of world languages and all
 [x] pick 7 or 8 questions/hypotheses to test - day 2
 [x] get docker and docker compose set up - day 2
 [x] get airflow working with data_exploration - day 2
-[ ] get airflow hooked up to pyspark - day 3
+[x] get airflow hooked up to pyspark - day 3
+[ ] DAGify schema - day 3
 [ ] write a clean etl in PySpark - day 3
 [ ] DAGify PySpark ETL with Airflow - day 4
 [ ] identify statistical tools needed to quantitatively test hypotheses - day 5
+[ ] write logic to do statistical analysis for relevant questions - day 5
 [ ] build Dash app that illustrates hypothesis tests - day 6
 [ ] create powerpoint, hook everything up and prepare for presentation - day 6-7
 [ ] (stretch) live-deploy dash app - day 7
-[ ] (stretch) pull more country metrics for more in-depth analysis - day 8
+[ ] (stretch) do machine learning for question 7
 [ ] overflow - day 9-10
 
 ### Data Sources (see README)

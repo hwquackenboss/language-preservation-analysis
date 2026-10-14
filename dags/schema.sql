@@ -1,3 +1,7 @@
+DROP SCHEMA IF EXISTS language CASCADE;
+CREATE SCHEMA language;
+SET SEARCH_PATH TO language;
+
 CREATE TABLE region (
   region_id SERIAL PRIMARY KEY,
   region_name TEXT NOT NULL
@@ -24,12 +28,11 @@ CREATE TABLE status (
 CREATE TABLE languoid (
   languoid_id TEXT PRIMARY KEY,
   languoid_name TEXT NOT NULL,
-  level TEXT NOT NULL CHECK (level IN ('family', 'language', 'dialect')),
+  level TEXT NOT NULL,
   parent TEXT REFERENCES languoid(languoid_id) DEFERRABLE INITIALLY DEFERRED,
   iso TEXT,
   latitude NUMERIC CHECK (latitude BETWEEN -90 AND 90),
-  longitude NUMERIC CHECK (longitude BETWEEN -180 AND 180),
-  UNIQUE (languoid_id, level)
+  longitude NUMERIC CHECK (longitude BETWEEN -180 AND 180)
 );
 
 CREATE TABLE language (
@@ -37,8 +40,7 @@ CREATE TABLE language (
   language_name TEXT,
   family TEXT REFERENCES languoid(languoid_id),
   speaker_count BIGINT,
-  endangerment_id INT REFERENCES status(status_id),
-  FOREIGN KEY (language_id, level) REFERENCES languoid(languoid_id, level)
+  endangerment_id INT REFERENCES status(status_id)
 );
 
 CREATE TABLE language_country (
