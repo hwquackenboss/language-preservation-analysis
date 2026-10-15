@@ -11,9 +11,11 @@ In this project I'm going to be making a big database of world languages and all
 [x] get docker and docker compose set up - day 2
 [x] get airflow working with data_exploration - day 2
 [x] get airflow hooked up to pyspark - day 3
-[ ] DAGify schema - day 3
-[ ] write a clean etl in PySpark - day 3
-[ ] DAGify PySpark ETL with Airflow - day 4
+[x] DAGify schema - day 3
+[/] write ETL in PySpark - day 3-4
+[ ] add functions and classes to ETL - day 4
+[x] DAGify PySpark ETL with Airflow - day 4
+[ ] organize into multiple DAGs using TriggerDagRunOperator
 [ ] identify statistical tools needed to quantitatively test hypotheses - day 5
 [ ] write logic to do statistical analysis for relevant questions - day 5
 [ ] build Dash app that illustrates hypothesis tests - day 6

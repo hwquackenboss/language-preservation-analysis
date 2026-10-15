@@ -1,47 +1,59 @@
 name: capstone-containers
 
 services:
-  spark:
-    build:
-      context: .
-      dockerfile: Dockerfile.spark
-    container_name: capstone-spark
-    hostname: spark
+  leader:
+    build: ./spark
+    container_name: leader
+    hostname: leader
     ports:
-      - 8081:8080 # Spark Web UI
+      - 8081:8080
+      - 7077:7077
     volumes:
+      - ./input:/opt/spark/files/in
+      - ./output:/opt/spark/files/out
       - ./jobs:/opt/spark/work-dir
       - ./conf:/opt/spark/conf
       - ./datasets:/opt/spark/files/in
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master -h leader
+    networks:
+      - spark-network
 
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master -h spark
-
-  spark-worker:
-    build:
-      context: .
-      dockerfile: Dockerfile.spark
-    depends_on:
-      - spark
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark:7077
+  worker:
+    build: ./spark
+    container_name: worker
+    hostname: worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://leader:7077
+    ports:
+      - 8082:8081
     volumes:
-      - ./datasets:/opt/spark/files/in:ro
+      - ./input:/opt/spark/files/in
       - ./output:/opt/spark/files/out
+      - ./jobs:/opt/spark/work-dir
+      - ./conf:/opt/spark/conf
+      - ./datasets:/opt/spark/files/in
+    networks:
+      - spark-network
+    depends_on:
+      - leader
 
   airflow:
-    build:
-      context: .
-      dockerfile: Dockerfile.airflow
-    image: capstone-airflow:latest
-    container_name: capstone-airflow
+    build: ./airflow
+    image: capstone-airflow:local
+    container_name: af
     hostname: af
     command: airflow standalone
+    environment:
+      AIRFLOW_CONN_SPARK_DEFAULT: "spark://leader:7077"
     ports:
       - 8080:8080 # Airflow Web UI
     env_file:
       - .env
-    environment:
-      AIRFLOW_CONN_SPARK_DEFAULT: spark://spark:7077
+    networks:
+      - spark-network
     volumes:
       - ./dags:/opt/airflow/dags
       - ./jobs:/opt/airflow/jobs:ro
       - ./datasets:/opt/spark/files/in:ro
+
+networks:
+  spark-network:

@@ -48,3 +48,23 @@ CREATE TABLE language_country (
   country_id  TEXT REFERENCES country(country_id),
   PRIMARY KEY (language_id, country_id)
 );
+
+CREATE TABLE phoneme (
+  phoneme_id SERIAL PRIMARY KEY,
+  symbol VARCHAR,
+  class VARCHAR
+);
+
+CREATE TABLE phoneme_language (
+  phoneme_language_id SERIAL PRIMARY KEY,
+  phoneme_id INT REFERENCES phoneme(phoneme_id),
+  language_id VARCHAR REFERENCES language(language_id)
+);
+
+CREATE TABLE data_source (
+  source_id SERIAL PRIMARY KEY,
+  org_name VARCHAR,
+  org_url VARCHAR,
+  src_url VARCHAR,
+  citation VARCHAR
+);

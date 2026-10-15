@@ -1,0 +1,47 @@
+name: capstone-containers
+
+services:
+  spark:
+    image: capstone-spark:4.2.0
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: capstone-spark
+    hostname: spark
+    ports:
+      - 8081:8080 # Spark Web UI
+    volumes:
+      - ./jobs:/opt/spark/work-dir
+      - ./conf:/opt/spark/conf
+      - ./datasets:/opt/spark/files/in
+
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master -h spark
+
+
+  spark-worker:
+    image: capstone-spark:4.2.0
+    depends_on:
+      - spark
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark:7077
+    volumes:
+      - ./datasets:/opt/spark/files/in:ro
+      - ./output:/opt/spark/files/out
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: capstone-airflow:latest
+    container_name: capstone-airflow
+    hostname: af
+    command: airflow standalone
+    ports:
+      - 8080:8080 # Airflow Web UI
+    env_file:
+      - .env
+    environment:
+      AIRFLOW_CONN_SPARK_DEFAULT: spark://spark:7077
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./jobs:/opt/airflow/jobs:ro
+      - ./datasets:/opt/spark/files/in:ro
