@@ -12,10 +12,9 @@ In this project I'm going to be making a big database of world languages and all
 [x] get airflow working with data_exploration - day 2
 [x] get airflow hooked up to pyspark - day 3
 [x] DAGify schema - day 3
-[/] write ETL in PySpark - day 3-4
-[ ] add functions and classes to ETL - day 4
+[x] write ETL in PySpark - day 3-4
+[/] add functions and classes to ETL - day 4
 [x] DAGify PySpark ETL with Airflow - day 4
-[ ] organize into multiple DAGs using TriggerDagRunOperator
 [ ] identify statistical tools needed to quantitatively test hypotheses - day 5
 [ ] write logic to do statistical analysis for relevant questions - day 5
 [ ] build Dash app that illustrates hypothesis tests - day 6
@@ -26,7 +25,6 @@ In this project I'm going to be making a big database of world languages and all
 
 ### Data Sources (see README)
 1. Glottolog
-2. WALS
 4. PHOIBLE
 5. Steuber(HuggingFace)
 6. bnokoro

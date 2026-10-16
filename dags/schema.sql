@@ -65,6 +65,5 @@ CREATE TABLE data_source (
   source_id SERIAL PRIMARY KEY,
   org_name VARCHAR,
   org_url VARCHAR,
-  src_url VARCHAR,
-  citation VARCHAR
+  src_url VARCHAR
 );
