@@ -1,6 +1,6 @@
 # Summary
 ### Overview
-In this project I'm going to be making a big database of world languages and all relevant tables that relate to them including dialects/families, countries, phonological features, etc. There is plenty of quantifiable data to choose from. I have not yet picked out my hypotheses but I plan to do that after I have the data in some kind of cleaned up form when I can determine what will be viable to test.
+In this project I'm going to be making a big database of world languages and all relevant tables that relate to them including dialects/families, countries, phonological features, etc. There is plenty of quantifiable data to choose from. I will be testing a number of hypotheses especially relating to language endangerment, and using the cleaned and normalized data to perform statistical analysis and create visualization to resolve my hypotheses.
 
 ### General Steps
 [x] finish writing this plan - day 1
@@ -16,9 +16,9 @@ In this project I'm going to be making a big database of world languages and all
 [x] add functions and classes to ETL - day 4
 [x] DAGify PySpark ETL with Airflow - day 4
 [x] get vertical slice up to Dash with table and map graphic - day 5
-[ ] identify statistical tools needed to quantitatively test hypotheses - day 5
-[ ] write logic to do statistical analysis for relevant questions - day 5
-[ ] build Dash app that illustrates hypothesis tests - day 6
+[x] identify statistical tools needed to quantitatively test hypotheses - day 5
+[/] write logic to do statistical analysis for relevant questions - day 5
+[/] build Dash app that illustrates hypothesis tests - day 6
 [ ] create powerpoint, hook everything up and prepare for presentation - day 6-7
 [ ] (stretch) live-deploy dash app - day 7
 [ ] (stretch) do machine learning for question 7
@@ -58,7 +58,90 @@ In this project I'm going to be making a big database of world languages and all
 4. do language isolates (possibly including microfamilies) have a higher rate of endangerment?
 5. does language density (languages per country, or concentration of latitudes) increase closer to the equator?
 6. does inventory size correlate with speaker population?
-7. can endangerment status be predicted from family, macroarea, or location?
-8. (I swear I had another, maybe it will come back to me)
+7. can endangerment status be predicted from family, region, or lat/lon?
+8. what country factors correlate most strongly with endangerment status?
 
-### Pastebin
+# Visualizaton Planning
+### 1
+DATA:
+  language_country > language > status (grouped by country)
+  SQL aggregate count, avg(endangerment_id), filter (where endangerment_id > safe_id) + minimum language threshold
+
+VIS: choropleth
+OF: non-safe ratio
+
+VIS: bar chart
+OF: top 15-20 countries
+
+### 2
+DATA:
+  status < language < language_country > country > region
+
+VIS: px.imshow/go.Heatmap
+OF: regions x status (count/% toggle)
+
+VIS: stacked bar chart
+OF: regions x status (count/% toggle)
+
+VIS: px.sunburst
+OF: region -> amount of each status within
+
+### 3
+TOOL: pandas.DataFrame.corr()
+TOOL: scipi.stats.spearmanr / kendalltau
+
+VIS: px.imshow
+OF: df.corr(method='spearman') + other country stats
+
+VIS: scatterplot (log x, jittered y, color status)
+OF: speakercount/endangerment status
+
+VIS: box/violin plot
+OF: log speakers per status category
+
+BLURB: explain how unknown statuses and NULL speaker counts are handled
+
+### 4
+TOOL: possibly recursive CTE
+
+VIS: grouped/stacked bar chart
+OF: isolates/microfamilies/families
+
+VIS: bar chart
+OF: non-safe rate by family size bucket
+
+### 5
+DATA: languoid.latitude
+
+VIS: histogram
+OF: languages by latitude (5 degree bins?)
+
+VIS: px.scatter_geo
+OF: languages by lat and long
+
+### 6
+DATA: count(*) per language_id in phoneme_language joined to language.speaker_count
+
+TOOL: SciPy spearman on log speakers
+
+VIS: scatterplot log x + lowess trendline (req. statsmodels)
+OF: inventory size / speaker pop
+
+VIS: box plots
+OF: inventory size by speaker count bins
+
+### 7
+TOOL: sklearn
+
+DATA: all relevant data
+
+MODEL: logistic regression
+OF: tbd
+
+### 8
+DATA:
+  language_country > language > status (grouped by country)
+  SQL aggregate count, avg(endangerment_id), filter (where endangerment_id > safe_id) + minimum language threshold
+
+VIS: correlation matrix
+OF: non-safe ratio (or full status scale) / various country stats

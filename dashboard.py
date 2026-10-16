@@ -17,16 +17,14 @@ engine = create_engine(f'postgresql+psycopg2://{user}:{password}@localhost:5432/
 # pull data
 language_df = pd.read_sql('select * from language.language;', con=engine)
 languoid_df = pd.read_sql('select * from language.languoid;', con=engine)
-map_df = language_df.merge(languoid_df, left_on='language_id', right_on='languoid_id', how='inner')
+map_df = languoid_df.merge(language_df, right_on='language_id', left_on='languoid_id', how='outer')
 print(len(map_df))
 
 # graphics
 map = px.scatter_map(
-  map_df,
+  languoid_df,
   lat='latitude',
   lon='longitude',
-  size='endangerment_id',
-  color='family',
   hover_name='languoid_name',
   zoom=6,
   height=1000,
