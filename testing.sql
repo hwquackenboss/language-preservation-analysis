@@ -1,3 +1,3 @@
 set search_path to language;
 
-select * from region;
+select count(*) from language where endangerment_id = 0;

@@ -58,8 +58,8 @@ In this project I'm going to be making a big database of world languages and all
 4. do language isolates (possibly including microfamilies) have a higher rate of endangerment?
 5. does language density (languages per country, or concentration of latitudes) increase closer to the equator?
 6. does inventory size correlate with speaker population?
-7. can endangerment status be predicted from family, region, or lat/lon?
-8. what country factors correlate most strongly with endangerment status?
+7. what country factors correlate most strongly with endangerment status?
+8. can endangerment status be predicted from family, region, or lat/lon?
 
 # Visualizaton Planning
 ### 1

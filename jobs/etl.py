@@ -9,9 +9,9 @@ spark = SparkSession.builder.getOrCreate()
 
 
 jdbc_options = {
-  "url": os.environ["postgres.url"],
-  "user": os.environ["postgres.user"],
-  "password": os.environ["postgres.password"],
+  "url": os.environ["POSTGRES_URL"],
+  "user": os.environ["POSTGRES_USER"],
+  "password": os.environ["POSTGRES_PASSWORD"],
   "driver": "org.postgresql.Driver",
 }
 
@@ -133,17 +133,17 @@ def language_etl(df1, df2, df3):
     .filter(gl_values_df.Parameter_ID == 'aes')
     .select(
       col('Language_ID')  .alias('language_id'),
-      col('Value')        .alias('endangerment_id').cast('int')
+      col('Value')        .alias('status_id').cast('int')
     )
   )
 
-  endangerment_df = endangerment_df.fillna(0, subset='endangerment_id')
+  endangerment_df = endangerment_df.fillna(0, subset='status_id')
   language_df = (
     leveled_df
     .join(steuber_df, on='language_id', how='left')
     .join(endangerment_df, on='language_id', how='left')
   )
-  language_df = language_df.fillna(0, subset='endangerment_id')
+  language_df = language_df.fillna(0, subset='status_id')
   load(language_df, 'language')
 
 

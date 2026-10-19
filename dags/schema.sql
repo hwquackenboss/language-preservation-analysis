@@ -40,7 +40,7 @@ CREATE TABLE language (
   language_name TEXT,
   family TEXT REFERENCES languoid(languoid_id),
   speaker_count BIGINT,
-  endangerment_id INT REFERENCES status(status_id)
+  status_id INT REFERENCES status(status_id)
 );
 
 CREATE TABLE language_country (
