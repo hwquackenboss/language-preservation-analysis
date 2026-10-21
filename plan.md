@@ -17,10 +17,9 @@ In this project I'm going to be making a big database of world languages and all
 [x] DAGify PySpark ETL with Airflow - day 4
 [x] get vertical slice up to Dash with table and map graphic - day 5
 [x] identify statistical tools needed to quantitatively test hypotheses - day 5
-[/] write logic to do statistical analysis for relevant questions - day 5
-[/] build Dash app that illustrates hypothesis tests - day 6
-[ ] create powerpoint, hook everything up and prepare for presentation - day 6-7
-[ ] (stretch) live-deploy dash app - day 7
+[x] write logic to do statistical analysis for relevant questions - day 6
+[x] build Dash app that illustrates hypothesis tests - day 7
+[ ] create powerpoint, hook everything up and prepare for presentation - day 7
 [ ] (stretch) do machine learning for question 7
 [ ] overflow - day 9-10
 
@@ -131,17 +130,17 @@ VIS: box plots
 OF: inventory size by speaker count bins
 
 ### 7
-TOOL: sklearn
-
-DATA: all relevant data
-
-MODEL: logistic regression
-OF: tbd
-
-### 8
 DATA:
   language_country > language > status (grouped by country)
   SQL aggregate count, avg(endangerment_id), filter (where endangerment_id > safe_id) + minimum language threshold
 
 VIS: correlation matrix
 OF: non-safe ratio (or full status scale) / various country stats
+
+### 8
+TOOL: sklearn
+
+DATA: all relevant data
+
+MODEL: logistic regression
+OF: tbd

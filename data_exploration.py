@@ -1,13 +1,10 @@
 import pandas as pd
 import os
 import reverse_geocode
-from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
-from airflow.providers.postgres.hooks.postgres import PostgresHook
-from airflow.sdk import dag, task
+
 
 os.chdir(os.path.dirname(__file__))
 
-@dag(schedule=None, catchup=False, tags=['capstone'])
 def data_exploration_dag():
   # geolocator helper
   def get_country(lat, lon): 
