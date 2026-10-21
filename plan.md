@@ -19,9 +19,11 @@ In this project I'm going to be making a big database of world languages and all
 [x] identify statistical tools needed to quantitatively test hypotheses - day 5
 [x] write logic to do statistical analysis for relevant questions - day 6
 [x] build Dash app that illustrates hypothesis tests - day 7
-[ ] create powerpoint, hook everything up and prepare for presentation - day 7
-[ ] (stretch) do machine learning for question 7
-[ ] overflow - day 9-10
+[x] create powerpoint, hook everything up and prepare for presentation - day 7
+[ ] clean up ERD - day 8
+[ ] finish README setup instructions - day 8
+[ ] clean everything up - day 9
+[ ] overflow - day 10-14
 
 ### Data Sources (see README)
 1. Glottolog
@@ -144,3 +146,26 @@ DATA: all relevant data
 
 MODEL: logistic regression
 OF: tbd
+
+# Slideshow Planning
+### Slide 1 - Header
+- title
+- name/year
+- graphic
+
+### Slide 2 - Introduction
+- explanation of data
+- overview of project
+
+### Slide 3 - Questions
+- list of questions
+
+### Slide 4 - Database
+- dramatically oversimplified ERD diagram
+
+### Slide 5 - Dashboard
+- dashboard link
+- dashboard screenshots
+
+### Slide 6 - Conclusions
+- list of conclusions

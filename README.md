@@ -6,8 +6,8 @@
 1. Glottolog CLDF Hammarström, H., Forkel, R., Haspelmath, M., & Bank, S. (2026). Glottolog (Version 5.3) [Data set]. Max Planck Institute for Evolutionary Anthropology. https://glottolog.org
 2. World Languages, Steuber, L. (2026). World languages: 7,130 languages with coordinates and features [Data set]. Hugging Face. https://doi.org/10.5281/zenodo.18320704
 4. PHOIBLE Moran, S., & McCloy, D. (Eds.). (2019). PHOIBLE 2.0 [Data set]. Max Planck Institute for the Science of Human History. https://doi.org/10.5281/zenodo.2626687
-5. Babatunde Nokoro. (n.d.). Countries of the world [Data set]. GitHub. https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv
-6. Darshan Gada. (n.d.). Countries-states-cities-database: countries.csv [Data set]. GitHub. https://github.com/dr5hn/countries-states-cities-database/blob/master/csv/countries.csv
+5. bnokoro. (n.d.). Countries of the world [Data set]. GitHub. https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv
+6. dr5hn. (n.d.). Countries-states-cities-database: countries.csv [Data set]. GitHub. https://github.com/dr5hn/countries-states-cities-database/blob/master/csv/countries.csv
 
 #### Technologies
 1. PySpark: Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., & Stoica, I. (2016). Apache Spark: A unified engine for big data processing. Communications of the ACM, 59(11), 56–65. https://doi.org/10.1145/2934664
@@ -28,7 +28,7 @@ Steuber: https://huggingface.co/datasets/lukeslp/world-languages
 PHOIBLE: https://github.com/phoible/dev
   - phonemes.parquete
 
-Babatunde Nokoro: https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv
+Blessing Okoro: https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv
   - bnokoro_countries.csv
 
 Darshan Gada: https://github.com/dr5hn/countries-states-cities-database/blob/master/csv/countries.csv
