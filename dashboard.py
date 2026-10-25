@@ -400,20 +400,37 @@ if len(q8_eligible_ids) >= 2 and not q8_train_df.empty:
   q8_confusion = confusion_matrix(q8_y_test, q8_predictions, labels=q8_labels)
   q8_label_names = [status_name_by_id[status_id] for status_id in q8_labels]
   q8_confusion_figure = px.imshow(
-    q8_confusion, x=q8_label_names, y=q8_label_names, text_auto=True,
-    color_continuous_scale='Blues', aspect='auto',
-    labels={'x': 'Predicted status', 'y': 'Actual status', 'color': 'Languages'},
+    q8_confusion, 
+    x=q8_label_names, 
+    y=q8_label_names, 
+    text_auto=True,
+    color_continuous_scale='Blues', 
+    aspect='auto',
+    labels={
+      'x': 'Predicted status', 
+      'y': 'Actual status', 
+      'color': 'Languages'
+    },
     title='Held-Out Status Classification',
   )
   q8_metrics = pd.DataFrame({
     'Metric': ['Accuracy', 'Weighted F1'],
     'Score': [
       accuracy_score(q8_y_test, q8_predictions),
-      f1_score(q8_y_test, q8_predictions, average='weighted', zero_division=0),
+      f1_score(
+        q8_y_test, 
+        q8_predictions, 
+        average='weighted', 
+        zero_division=0
+      ),
     ],
   })
   q8_metrics_figure = px.bar(
-    q8_metrics, x='Metric', y='Score', text_auto=True, range_y=[0, 1],
+    q8_metrics, 
+    x='Metric', 
+    y='Score', 
+    text_auto=True, 
+    range_y=[0, 1],
     title='Held-Out Model Scores',
   )
 else:
@@ -432,16 +449,25 @@ def make_region_figures(mode):
   metric_name = 'Language count' if mode == 'count' else 'Languages (%)'
   title_suffix = 'Count' if mode == 'count' else 'Percent of Region'
   heatmap = px.imshow(
-    values, color_continuous_scale='YlGnBu', aspect='auto',
+    values, 
+    color_continuous_scale='YlGnBu', 
+    aspect='auto',
     labels={'x': 'Status', 'y': 'Region', 'color': metric_name},
     title=f'Regional Status Distribution ({title_suffix})',
   )
   long_values = values.rename_axis('region_name').reset_index().melt(
-    id_vars='region_name', var_name='status_name', value_name='value',
+    id_vars='region_name', 
+    var_name='status_name', 
+    value_name='value',
   )
   stacked = px.bar(
-    long_values, x='value', y='region_name', color='status_name',
-    color_discrete_map=status_color_map, barmode='stack', orientation='h',
+    long_values, 
+    x='value', 
+    y='region_name', 
+    color='status_name',
+    color_discrete_map=status_color_map, 
+    barmode='stack', 
+    orientation='h',
     category_orders={'status_name': status_order},
     labels={'value': metric_name, 'region_name': 'Region', 'status_name': 'Status'},
     title=f'Regional Status Totals ({title_suffix})',
@@ -458,8 +484,11 @@ def update_region_figures(mode):
 
 initial_q2_figures = make_region_figures('count')
 q2_sunburst = px.sunburst(
-  region_status_long, path=['region_name', 'status_name'], values='language_count',
-  color='status_name', color_discrete_map=status_color_map,
+  region_status_long, 
+  path=['region_name', 'status_name'], 
+  values='language_count',
+  color='status_name', 
+  color_discrete_map=status_color_map,
   title='Language Counts by Region and Status',
 )
 q2_sunburst.update_layout(height=760, autosize=True)
@@ -478,54 +507,114 @@ app.layout = html.Main([
   html.Section([
     html.H1('World Languages: Endangerment Report', style=heading_style),
     html.P('Language locations and recorded endangerment status.', style=description_style),
-    dcc.Graph(id='map-graph', figure=map, style=graph_style),
+    dcc.Graph(
+      id='map-graph', 
+      figure=map, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('1. Which Countries Have the Highest Endangerment?', style=heading_style),
     html.P('Countries include at least five languages with known, non-extinct status. The share counts vulnerable through moribund languages as non-safe.', style=description_style),
-    dcc.Graph(id='q1-choropleth', figure=q1_choropleth, style=graph_style),
-    dcc.Graph(id='q1-country-ranking', figure=q1_bar, style=graph_style),
+    dcc.Graph(
+      id='q1-choropleth', 
+      figure=q1_choropleth, 
+      style=graph_style),
+    dcc.Graph(
+      id='q1-country-ranking', 
+      figure=q1_bar, 
+      style=graph_style),
   ], style=section_style),
   html.Section([
     html.H2('2. How Does Status Vary by Region?', style=heading_style),
     html.P('Counts include every status category in the database, including unknown and extinct.', style=description_style),
     dcc.RadioItems(
-      id='q2-mode', options=[{'label': 'Count', 'value': 'count'}, {'label': 'Percent', 'value': 'percent'}],
-      value='count', inline=True,
+      id='q2-mode',
+      options=[{'label': 'Count', 'value': 'count'}, {'label': 'Percent', 'value': 'percent'}],
+      value='count', 
+      inline=True,
     ),
-    dcc.Graph(id='q2-heatmap', figure=initial_q2_figures[0], style=graph_style),
-    dcc.Graph(id='q2-stacked', figure=initial_q2_figures[1], style=graph_style),
-    dcc.Graph(id='q2-sunburst', figure=q2_sunburst, style=graph_style),
+    dcc.Graph(
+      id='q2-heatmap', 
+      figure=initial_q2_figures[0], 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q2-stacked', 
+      figure=initial_q2_figures[1], 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q2-sunburst', 
+      figure=q2_sunburst, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('3. Are Speaker Counts Associated with Endangerment?', style=heading_style),
     html.P('Unknown status remains in the plots; languages without speaker counts and non-positive counts are omitted from log-scale views.', style=description_style),
     q3_correlation_display,
-    dcc.Graph(id='q3-speaker-scatter', figure=q3_scatter, style=graph_style),
-    dcc.Graph(id='q3-speaker-box', figure=q3_box, style=graph_style),
+    dcc.Graph(
+      id='q3-speaker-scatter', 
+      figure=q3_scatter, 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q3-speaker-box', 
+      figure=q3_box, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('4. Are Isolates More Often Non-Safe?', style=heading_style),
     html.P('Rates exclude unknown and extinct statuses. Family-size groups count languages sharing the same family identifier.', style=description_style),
-    dcc.Graph(id='q4-isolate-rate', figure=q4_isolate, style=graph_style),
-    dcc.Graph(id='q4-family-size', figure=q4_family_size, style=graph_style),
+    dcc.Graph(
+      id='q4-isolate-rate', 
+      figure=q4_isolate, 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q4-family-size', 
+      figure=q4_family_size, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('5. Where Are Languages Located?', style=heading_style),
     html.P('The histogram uses five-degree latitude bins; the geographic view includes languages with recorded coordinates.', style=description_style),
-    dcc.Graph(id='latitude-histogram-chart', figure=fig, style=graph_style),
-    dcc.Graph(id='q5-geographic-scatter', figure=q5_geo, style=graph_style),
+    dcc.Graph(
+      id='latitude-histogram-chart', 
+      figure=fig, 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q5-geographic-scatter', 
+      figure=q5_geo, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('6. Does Phoneme Inventory Size Relate to Speakers?', style=heading_style),
     html.P(f'Only positive speaker counts are used for log-scale analysis. Spearman rho: {q6_spearman.statistic:.2f}.', style=description_style),
-    dcc.Graph(id='q6-inventory-scatter', figure=q6_scatter, style=graph_style),
-    dcc.Graph(id='q6-inventory-box', figure=q6_box, style=graph_style),
+    dcc.Graph(
+      id='q6-inventory-scatter', 
+      figure=q6_scatter, 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q6-inventory-box', 
+      figure=q6_box, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('7. Which Country Factors Track with Endangerment?', style=heading_style),
     html.P('Status outcomes are aggregated to one row per country before Spearman correlation with country indicators.', style=description_style),
-    dcc.Graph(id='q7-country-correlation', figure=q7_heatmap, style=graph_style),
+    dcc.Graph(
+      id='q7-country-correlation', 
+      figure=q7_heatmap, 
+      style=graph_style
+    ),
   ], style=section_style),
   html.Section([
     html.H2('8. Can Status Be Predicted from Family, Region, and Location?', style=heading_style),
@@ -534,10 +623,24 @@ app.layout = html.Main([
       + (f'Status groups omitted for fewer than three examples: {", ".join(q8_rare_names)}.' if q8_rare_names else 'All status groups had enough examples for the split.'),
       style=description_style,
     ),
-    dcc.Graph(id='q8-confusion-matrix', figure=q8_confusion_figure, style=graph_style),
-    dcc.Graph(id='q8-model-metrics', figure=q8_metrics_figure, style=graph_style),
+    dcc.Graph(
+      id='q8-confusion-matrix', 
+      figure=q8_confusion_figure, 
+      style=graph_style
+    ),
+    dcc.Graph(
+      id='q8-model-metrics', 
+      figure=q8_metrics_figure,
+      style=graph_style
+    ),
   ], style=section_style),
-], style={'fontFamily': 'Georgia, serif', 'backgroundColor': '#f3f5f1', 'color': '#1b302b', 'margin': '0 auto', 'maxWidth': '1440px'})
+], style={
+  'fontFamily': 'Georgia, serif', 
+  'backgroundColor': '#f3f5f1', 
+  'color': '#1b302b', 
+  'margin': '0 auto', 
+  'maxWidth': '1440px'
+})
 
 
 if __name__ == '__main__':
