@@ -411,18 +411,12 @@ if len(q8_eligible_ids) >= 2 and not q8_train_df.empty:
       'y': 'Actual status', 
       'color': 'Languages'
     },
-    title='Held-Out Status Classification',
+    title='Status Classification',
   )
   q8_metrics = pd.DataFrame({
-    'Metric': ['Accuracy', 'Weighted F1'],
+    'Metric': ['Accuracy'],
     'Score': [
       accuracy_score(q8_y_test, q8_predictions),
-      f1_score(
-        q8_y_test, 
-        q8_predictions, 
-        average='weighted', 
-        zero_division=0
-      ),
     ],
   })
   q8_metrics_figure = px.bar(
@@ -431,7 +425,7 @@ if len(q8_eligible_ids) >= 2 and not q8_train_df.empty:
     y='Score', 
     text_auto=True, 
     range_y=[0, 1],
-    title='Held-Out Model Scores',
+    title='Model Scores',
   )
 else:
   q8_confusion_figure = go.Figure().add_annotation(
@@ -594,21 +588,7 @@ app.layout = html.Main([
     ),
   ], style=section_style),
   html.Section([
-    html.H2('6. Does Phoneme Inventory Size Relate to Speakers?', style=heading_style),
-    html.P(f'Only positive speaker counts are used for log-scale analysis. Spearman rho: {q6_spearman.statistic:.2f}.', style=description_style),
-    dcc.Graph(
-      id='q6-inventory-scatter', 
-      figure=q6_scatter, 
-      style=graph_style
-    ),
-    dcc.Graph(
-      id='q6-inventory-box', 
-      figure=q6_box, 
-      style=graph_style
-    ),
-  ], style=section_style),
-  html.Section([
-    html.H2('7. Which Country Factors Track with Endangerment?', style=heading_style),
+    html.H2('6. Which Country Factors Track with Endangerment?', style=heading_style),
     html.P('Status outcomes are aggregated to one row per country before Spearman correlation with country indicators.', style=description_style),
     dcc.Graph(
       id='q7-country-correlation', 
@@ -617,12 +597,7 @@ app.layout = html.Main([
     ),
   ], style=section_style),
   html.Section([
-    html.H2('8. Can Status Be Predicted from Family, Region, and Location?', style=heading_style),
-    html.P(
-      'Logistic regression uses a held-out stratified test set. '
-      + (f'Status groups omitted for fewer than three examples: {", ".join(q8_rare_names)}.' if q8_rare_names else 'All status groups had enough examples for the split.'),
-      style=description_style,
-    ),
+    html.H2('7. Can Status Be Predicted from Family, Region, and Coordinates?', style=heading_style),
     dcc.Graph(
       id='q8-confusion-matrix', 
       figure=q8_confusion_figure, 
@@ -634,6 +609,22 @@ app.layout = html.Main([
       style=graph_style
     ),
   ], style=section_style),
+  html.Section([
+    html.H2('Citations', style=heading_style),
+    html.H3('Data', style=heading_style),
+    html.P('1. Glottolog CLDF Hammarström, H., Forkel, R., Haspelmath, M., & Bank, S. (2026). Glottolog (Version 5.3) [Data set]. Max Planck Institute for Evolutionary Anthropology. https://glottolog.org'),
+    html.P('2. World Languages, Steuber, L. (2026). World languages: 7,130 languages with coordinates and features [Data set]. Hugging Face. https://doi.org/10.5281/zenodo.18320704'),
+    html.P('3. PHOIBLE Moran, S., & McCloy, D. (Eds.). (2019). PHOIBLE 2.0 [Data set]. Max Planck Institute for the Science of Human History. https://doi.org/10.5281/zenodo.2626687'),
+    html.P('4. bnokoro. (n.d.). Countries of the world [Data set]. GitHub. https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv'),
+    html.P('5. dr5hn. (n.d.). Countries-states-cities-database: countries.csv [Data set]. GitHub. https://github.com/dr5hn/countries-states-cities-database/blob/master/csv/countries.csv'),
+    html.Br(),
+    html.H3('Technologies', style=heading_style),
+    html.P('1. PySpark: Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., & Stoica, I. (2016). Apache Spark: A unified engine for big data processing. Communications of the ACM, 59(11), 56–65. https://doi.org/10.1145/2934664'),
+    html.P('2. Airflow: Apache Software Foundation. (n.d.). Apache Airflow [Computer software]. https://airflow.apache.org'),
+    html.P('3. Plotly+Dash: Plotly Technologies Inc. (n.d.). Dash [Computer software]. https://github.com/plotly/dash'),
+    html.P('4. Pandas: The pandas development team. (n.d.). pandas-dev/pandas: Pandas [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.3509134'),
+    html.P('5. Postgres: PostgreSQL Global Development Group. (2024). PostgreSQL (Version 18.6) [Computer software]. https://www.postgresql.org/'),
+  ], style=section_style)
 ], style={
   'fontFamily': 'Georgia, serif', 
   'backgroundColor': '#f3f5f1', 

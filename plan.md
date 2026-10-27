@@ -20,10 +20,9 @@ In this project I'm going to be making a big database of world languages and all
 [x] write logic to do statistical analysis for relevant questions - day 6
 [x] build Dash app that illustrates hypothesis tests - day 7
 [x] create powerpoint, hook everything up and prepare for presentation - day 7
-[ ] clean up ERD - day 8
-[ ] finish README setup instructions - day 8
-[ ] clean everything up - day 9
-[ ] overflow - day 10-14
+[x] clean up ERD - day 8
+[x] finish README setup instructions - day 8
+[x] clean everything up - day 9
 
 ### Data Sources (see README)
 1. Glottolog
@@ -58,9 +57,8 @@ In this project I'm going to be making a big database of world languages and all
 3. how strong is the correlation between number of speakers and endangerment status? (correlation matrix and scatter plot)
 4. do language isolates (possibly including microfamilies) have a higher rate of endangerment?
 5. does language density (languages per country, or concentration of latitudes) increase closer to the equator?
-6. does inventory size correlate with speaker population?
-7. what country factors correlate most strongly with endangerment status?
-8. can endangerment status be predicted from family, region, or lat/lon?
+6. what country factors correlate most strongly with endangerment status?
+7. can endangerment status be predicted from family, region, or lat/lon?
 
 # Visualizaton Planning
 ### 1
