@@ -1,0 +1,90 @@
+name: capstone-containers
+
+services:
+  leader:
+    build: ./spark
+    container_name: leader
+    hostname: leader
+    ports:
+      - 8081:8080
+      - 7077:7077
+    volumes:
+      - ./input:/opt/spark/files/in
+      - ./output:/opt/spark/files/out
+      - ./jobs:/opt/spark/work-dir
+      - ./conf:/opt/spark/conf
+      - ./datasets:/opt/spark/files/in
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master -h leader
+    networks:
+      - spark-network
+
+  worker:
+    build: ./spark
+    container_name: worker
+    hostname: worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://leader:7077
+    ports:
+      - 8082:8081
+    volumes:
+      - ./input:/opt/spark/files/in
+      - ./output:/opt/spark/files/out
+      - ./jobs:/opt/spark/work-dir
+      - ./conf:/opt/spark/conf
+      - ./datasets:/opt/spark/files/in
+    networks:
+      - spark-network
+    depends_on:
+      - leader
+
+  airflow:
+    build: ./airflow
+    image: capstone-airflow:local
+    container_name: af
+    hostname: af
+    command:
+      # this is horrific, this CAN'T be the best way to do this
+      - bash
+      - -c
+      - |
+        python -c 'import json, os; open("/opt/airflow/simple_auth_manager_passwords.json", "w").write(json.dumps({os.environ["AIRFLOW_USER"]: os.environ["AIRFLOW_PASSWORD"]}))'
+        export AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS="$$AIRFLOW_USER:admin"
+        export AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE=/opt/airflow/simple_auth_manager_passwords.json
+        airflow standalone &
+        airflow_pid=$!
+        trap 'kill "$$airflow_pid"; wait "$$airflow_pid"' SIGINT SIGTERM
+        until airflow db check-migrations >/dev/null 2>&1; do
+          if ! kill -0 "$$airflow_pid" 2>/dev/null; then
+            wait "$$airflow_pid"
+            exit $?
+          fi
+          sleep 2
+        done
+        airflow connections delete pg_conn >/dev/null 2>&1 || true
+        airflow connections add pg_conn \
+          --conn-type postgres \
+          --conn-host "$POSTGRES_HOST" \
+          --conn-login "$POSTGRES_USER" \
+          --conn-password "$POSTGRES_PASSWORD" \
+          --conn-port "$POSTGRES_PORT" \
+          --conn-schema "$POSTGRES_DATABASE" \
+          --conn-extra "{\"options\":\"-c search_path=$POSTGRES_SCHEMA\"}"
+        wait "$$airflow_pid"
+    environment:
+      AIRFLOW_CONN_SPARK_DEFAULT: "spark://leader:7077"
+    ports:
+      - 8080:8080 # Airflow Web UI
+    env_file:
+      - .env
+    networks:
+      - spark-network
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./jobs:/opt/airflow/jobs:ro
+      - ./datasets:/opt/spark/files/in:ro
+      - airflow-data:/opt/airflow
+
+volumes:
+  airflow-data:
+
+networks:
+  spark-network:

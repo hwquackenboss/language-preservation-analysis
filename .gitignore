@@ -1,5 +1,7 @@
 datasets/*
 output/*
 venv/
-plan.md
 testing.py
+.env
+conf/*
+*.conf

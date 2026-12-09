@@ -1,0 +1,12 @@
+dash
+dash-bootstrap-components
+plotly
+pandas
+sqlalchemy
+psycopg2-binary
+reverse-geocode
+scipy
+numpy
+python-dotenv
+scikit-learn
+statsmodels
